@@ -16,4 +16,4 @@ def home_page_view(request):
 
 def phone_detail(request, pk):
     phone = get_object_or_404(Phone, pk=pk)
-    return render(request, 'phone_detail.html', {'phone': phone})
+    return render(request, 'detail.html', {'phone': phone})

@@ -1,20 +1,29 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="uz">
 <head>
-  <title>{{ phone.name }}</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ phone.brend }} {{ phone.model }}</title>
+  <link rel="stylesheet" href="{% static 'css/vendor.css' %}">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
-<body>
-
-  <h1>{{ phone.name }}</h1>
-
-  <img src="{{ phone.image.url }}" width="300">
-
-  <h3>Narxi: ${{ phone.price }}</h3>
-
-  <p>{{ phone.description }}</p>
+<body style="font-family: 'Inter', sans-serif; padding: 20px;">
 
   <a href="{% url 'index' %}">⬅ Orqaga</a>
 
-</body>
-</html>
+  <h1>{{ phone.brend }} {{ phone.model }}</h1>
+
+  {% if phone.rasm %}
+  <img src="{{ phone.rasm.url }}" alt="{{ phone.brend }} {{ phone.model }}" width="300">
+  {% else %}
+  <img src="{% static 'phones/default-phone.jpg' %}" alt="Default phone" width="300">
+  {% endif %}
+
+<h1>{{ phone.brend }} {{ phone.model }}</h1>
+<img src="{{ phone.rasm.url }}" alt="{{ phone.brend }} {{ phone.model }}" width="300">
+<p>Narxi: ${{ phone.narx }}</p>
+<p>Rangi: {{ phone.rang }}</p>
+<p>Batareya: {{ phone.batareya }}</p>
+<p>Ishlab chiqarilgan yil: {{ phone.ishlab_chiqarilgan_yil }}</p>
+<p>Tavsif: {{ phone.description }}</p>
