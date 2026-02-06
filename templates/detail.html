@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ phone.name }}</title>
+</head>
+<body>
+
+  <h1>{{ phone.name }}</h1>
+
+  <img src="{{ phone.image.url }}" width="300">
+
+  <h3>Narxi: ${{ phone.price }}</h3>
+
+  <p>{{ phone.description }}</p>
+
+  <a href="{% url 'index' %}">⬅ Orqaga</a>
+
+</body>
+</html>
